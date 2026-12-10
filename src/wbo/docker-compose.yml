@@ -1,0 +1,98 @@
+version: "3.8"
+
+services:
+  __APP_ID__:
+    # Official WBO image (lovasoa/wbo on Docker
+    # Hub, the author's own image), version-pinned
+    # to the v2.18.52 tag for amd64 and arm64
+    # (verified from the registry index), not
+    # latest. The image is bundled unmodified.
+    # WBO is a collaborative whiteboard: the web
+    # UI and the realtime drawing connection are
+    # served from this one HTTP port in a single
+    # container. No external database is used:
+    # boards are saved as SVG files plus a small
+    # SQLite state file in the TOS data folder.
+    # WBO is AGPL-3.0 licensed; the WBO name
+    # belongs to its respective owners (see the
+    # .lang, disclosed in all 26 languages).
+    image: lovasoa/wbo:v2.18.52
+    container_name: __APP_ID__
+    restart: unless-stopped
+    # The TOS data folder is mounted at
+    # /opt/app/server-data, the image's own data
+    # path: it holds the board SVG files and
+    # state/wbo.sqlite. An empty folder is safe:
+    # first start creates what it needs (verified
+    # live). Keep the folder private: it holds
+    # every board. Deleting the app data folder
+    # deletes all boards.
+    volumes:
+      - /Volume1/DockerAppData/__APP_ID__/data:/opt/app/server-data
+    # HTTP port only (80 inside the container,
+    # the image's own port): the web UI and the
+    # realtime (WebSocket) drawing connection
+    # are both served from this one port. No
+    # other port is published.
+    ports:
+      - "18249:80"
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+      - PORT=80
+    # user: "0:0" is DELIBERATE and required
+    # for first start: the wrapper below must
+    # chown the TOS data folder to the node
+    # user (a TOS data folder created root-owned
+    # would otherwise be unwritable for the
+    # server, which runs as uid 1000); it then
+    # drops privileges with su and the server
+    # itself runs as the unprivileged node user.
+    # This root-start reason is disclosed in
+    # the .lang and in the listing Remarks.
+    user: "0:0"
+    # No credential or key is packaged and no
+    # authentication is configured: WBO's JWT
+    # auth (AUTH_SECRET_KEY) has no token-issuing
+    # UI, so it stays unset and anyone on the
+    # LAN who knows or guesses a board name can
+    # open and edit that board -- use hard-to-
+    # guess board names (see the .lang,
+    # disclosed in all 26 languages). The
+    # Cloudflare Turnstile keys also stay unset,
+    # so the app makes no third-party API,
+    # analytics or telemetry calls in this
+    # configuration; the home page only contains
+    # external links that load nothing until
+    # clicked. Everything runs over plain HTTP
+    # and ws without encryption -- trusted LAN
+    # only, never expose it to the internet; an
+    # HTTPS site cannot connect to it as-is
+    # because that would require wss (see the
+    # .lang).
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        mkdir -p /opt/app/server-data
+        chown -R 1000:1000 /opt/app/server-data
+        exec su -m -s /bin/sh node -c 'exec /usr/local/bin/node server/server.mjs'
+    healthcheck:
+      # HTTP probe of the app root with the
+      # image's own wget: / answers 200 once
+      # the server is up. Proxy variables are
+      # unset first so the probe always goes
+      # directly to loopback. Verified live
+      # from a sidecar: exit 0 against the
+      # running server, exit 1 against a
+      # wrong port.
+      test: ["CMD-SHELL", "unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY; wget -q -O /dev/null http://127.0.0.1:80/"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+x-app-meta:
+  web:
+    port: 18249
+    protocol: http
