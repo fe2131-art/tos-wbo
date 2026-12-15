@@ -1,9 +1,10 @@
 # wbo for TOS 7 (TerraMaster App Center package)
 
-A TOS 7 Docker application package for wbo 2.18.52,
+A TOS 7 Docker application package for wbo 2.18.52-1,
 packaged unmodified from the official upstream Docker image.
 Official site: https://github.com/lovasoa/whitebophir
 Help / documentation: https://github.com/lovasoa/whitebophir
+Source repository: https://github.com/fe2131-art/tos-wbo
 Publisher: fe2131-art
 
 ## Package contents
@@ -18,7 +19,7 @@ licence text (`upstream-LICENSE.txt`).
 
 ## Privacy policy
 
-Privacy policy: this package stores all application data only in its TOS data folder on this NAS. The packager collects no personal data, and no data is shared with third parties except as stated in the third-party API disclosure below. Data is retained until the user deletes it in the application or uninstalls with data deletion; users can access, correct and delete their data through the application and the NAS file manager, which is also the deletion channel. Security measures: keep the NAS and this application updated and use it on a trusted network as described above. Licence: packaged unmodified from the official upstream Docker image under the AGPL-3.0 licence; the full licence text is in the public source repository (upstream-LICENSE.txt) and all trademarks belong to their owners. Third-party API disclosure: this package makes no third-party API calls and sends no data off the NAS; the optional Cloudflare Turnstile check is not configured. Root-start exemption: the wrapper must start as root to chown the TOS data folder to the node user; it then drops privileges and the server runs as the unprivileged node user (uid 1000).
+Privacy policy: this package stores all application data only in its TOS data folder on this NAS. The packager collects no personal data. Retention period: data is retained only until the user deletes it in the application or uninstalls with data deletion; nothing is retained by the packager. User rights: users can access, correct and delete all of their data at any time through the application and the NAS file manager. Deletion channel: delete the data in the application, remove the app data folder in the NAS file manager, or uninstall with data deletion. Third-party sharing: no data is shared with third parties except as stated in the third-party API disclosure below, and the data actually sent at runtime is limited to what that disclosure states. Security measures: keep the NAS and this application updated, protect the NAS account with a strong password, and use the application on a trusted network as described above. Privacy policy URL: https://github.com/fe2131-art/tos-wbo#privacy-policy Licence: packaged unmodified from the official upstream Docker image under the AGPL-3.0 licence; the full licence text and attribution are in the public source repository https://github.com/fe2131-art/tos-wbo (upstream-LICENSE.txt) and all trademarks belong to their owners. Third-party API disclosure: by default this package makes no third-party API calls and sends no data off the NAS. No external fonts, CDN resources, update checks, or telemetry exports are loaded or sent unless the operator configures them. The optional Cloudflare Turnstile check is disabled by default (no site or secret key is set); if an operator sets those keys, the browser loads the Turnstile script from Cloudflare and the server verifies tokens at challenges.cloudflare.com.
 
 ## Licence
 
@@ -29,4 +30,4 @@ trademarks belong to their owners.
 
 ## Third-party API disclosure
 
-Third-party API disclosure: this package makes no third-party API calls and sends no data off the NAS; the optional Cloudflare Turnstile check is not configured.
+Third-party API disclosure: by default this package makes no third-party API calls and sends no data off the NAS. No external fonts, CDN resources, update checks, or telemetry exports are loaded or sent unless the operator configures them. The optional Cloudflare Turnstile check is disabled by default (no site or secret key is set); if an operator sets those keys, the browser loads the Turnstile script from Cloudflare and the server verifies tokens at challenges.cloudflare.com.
