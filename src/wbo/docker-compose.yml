@@ -39,17 +39,17 @@ services:
     environment:
       - TZ=${TZ:-Asia/Shanghai}
       - PORT=80
-    # user: "0:0" is DELIBERATE and required
-    # for first start: the wrapper below must
-    # chown the TOS data folder to the node
-    # user (a TOS data folder created root-owned
-    # would otherwise be unwritable for the
-    # server, which runs as uid 1000); it then
-    # drops privileges with su and the server
-    # itself runs as the unprivileged node user.
-    # This root-start reason is disclosed in
-    # the .lang and in the listing Remarks.
-    user: "0:0"
+    # user: "1000:1000" — non-root (V1 rectification, 2026-12-14).
+    # The image's own default user is 1000:1000 (verified from
+    # the Docker Hub config blob), and the TOS installer chowns
+    # the data folder to UID 1000, so the wrapper no longer
+    # needs root to chown or to drop privileges with su; the
+    # server runs as the unprivileged node user (uid 1000).
+    # This non-root run is disclosed in the .lang and in the
+    # listing Remarks. Residual check for the live boot test:
+    # the server binds port 80 as uid 1000, which relies on
+    # the upstream image's own non-root design.
+    user: "1000:1000"
     # No credential or key is packaged and no
     # authentication is configured: WBO's JWT
     # auth (AUTH_SECRET_KEY) has no token-issuing
@@ -75,8 +75,7 @@ services:
       - |
         set -e
         mkdir -p /opt/app/server-data
-        chown -R 1000:1000 /opt/app/server-data
-        exec su -m -s /bin/sh node -c 'exec /usr/local/bin/node server/server.mjs'
+        exec /usr/local/bin/node server/server.mjs
     healthcheck:
       # HTTP probe of the app root with the
       # image's own wget: / answers 200 once
