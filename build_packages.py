@@ -3,7 +3,7 @@
 import gzip, hashlib, io, json, re, tarfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent
-KEY = 'wbo'; APP_ID = 'wbo-fe2131art'; VERSION = '2.18.52-1'
+KEY = 'wbo'; APP_ID = 'wbo-fe2131art'; VERSION = '2.18.52-2'
 HOST_PORT = 18249; PUBLISHER = 'fe2131-art'
 HELP_URL = 'https://github.com/lovasoa/whitebophir'; OFFICIAL_URL = 'https://github.com/lovasoa/whitebophir'
 CATEGORY = 'Utilities'
