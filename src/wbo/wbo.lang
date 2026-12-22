@@ -114,7 +114,7 @@ descript = "WBO este o tablă colaborativă într-un singur container pe NAS-ul 
 [th-th]
 name = "WBO"
 auth = "__PUBLISHER__"
-descript = ""
+descript = "WBO is a collaborative whiteboard in a single container on your TerraMaster NAS, packaged from the official lovasoa/wbo Docker Hub image (v2.18.52, unmodified; WBO is AGPL-3.0 licensed, and the WBO name belongs to its respective owners). Everyone who opens a board can draw and edit it together in realtime; no external database is needed, boards are saved as SVG files with a small SQLite state file in the app data folder. Privacy: boards are stored only in the app data folder on this NAS and are not sent to any external API, analytics or telemetry service (the optional Cloudflare Turnstile check is not configured; the home page only contains external links that load nothing until clicked); boards are kept until deleted in the app or by deleting the app data folder, and the NAS admin can view and delete all boards in that folder. There is no login in this package: anyone on your LAN who knows or guesses a board name can open and edit that board, so use hard-to-guess board names and treat board links as shared secrets. Connections use unencrypted HTTP and ws, so use it only on a trusted LAN and never expose it to the internet; an HTTPS site cannot connect to it as-is because that would require wss. First download about 130 MB."
 
 [vi-vn]
 name = "WBO"
