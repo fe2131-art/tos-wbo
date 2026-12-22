@@ -1,6 +1,6 @@
 # wbo for TOS 7 (TerraMaster App Center package)
 
-A TOS 7 Docker application package for wbo 2.18.52-1,
+A TOS 7 Docker application package for wbo 2.18.52-2,
 packaged unmodified from the official upstream Docker image.
 Official site: https://github.com/lovasoa/whitebophir
 Help / documentation: https://github.com/lovasoa/whitebophir
